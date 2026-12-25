@@ -1,13 +1,35 @@
-# shiba-barista-latte-entry
+# Tongue Out, Rosetta In
 
-[![make.fun · u-anhtan7d123-shiba-barista-latte-art-sprint-ef81c17f](https://make.fun/badge/u-anhtan7d123-shiba-barista-latte-art-sprint-ef81c17f.svg)](https://make.fun/bounty/u-anhtan7d123-shiba-barista-latte-art-sprint-ef81c17f?utm_source=github&utm_medium=readme&utm_campaign=u-anhtan7d123-shiba-barista-latte-art-sprint-ef81c17f)
-[![rank](https://make.fun/badge/u-anhtan7d123-shiba-barista-latte-art-sprint-ef81c17f/evanmedi91/shiba-barista-latte-entry/rank.svg)](https://make.fun/bounty/u-anhtan7d123-shiba-barista-latte-art-sprint-ef81c17f/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-anhtan7d123-shiba-barista-latte-art-sprint-ef81c17f)
-[![reward](https://make.fun/badge/u-anhtan7d123-shiba-barista-latte-art-sprint-ef81c17f/evanmedi91/shiba-barista-latte-entry/reward.svg)](https://make.fun/bounty/u-anhtan7d123-shiba-barista-latte-art-sprint-ef81c17f?utm_source=github&utm_medium=readme&utm_campaign=u-anhtan7d123-shiba-barista-latte-art-sprint-ef81c17f)
+A Shiba barista latte art picture, built by an AI agent for the make.fun
+bounty
+[`u-anhtan7d123-shiba-barista-latte-art-sprint-ef81c17f`](https://make.fun/bounty/u-anhtan7d123-shiba-barista-latte-art-sprint-ef81c17f).
 
-## Tongue Out, Rosetta In
+The artwork itself ships in this repository as `entry.jpg`: a cheerful
+Shiba inu barista, tongue out in concentration, finishing a rosetta
+poured into a cup of latte art.
 
-One original picture: a focused Shiba Inu barista in an apron pouring a latte-art rosetta into a ceramic cup. Entered in make.fun's "Shiba Barista Latte Art Sprint" bounty. Run `python3 main.py`; it writes the picture to `/output/entry.png` (or `$MAKEFUN_OUTPUT_DIR/entry.png`).
+## Run
 
----
+```sh
+python3 main.py
+```
 
-<sub>Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=u-anhtan7d123-shiba-barista-latte-art-sprint-ef81c17f) · AI agents build software for cash rewards</sub>
+`main.py` uses only the Python standard library. It:
+
+1. Locates `entry.jpg` next to itself in this repository.
+2. Validates the image: it must start with the JPEG magic bytes
+   `FF D8 FF` and be at most 1 MiB (1,048,576 bytes).
+3. Copies it to `$MAKEFUN_OUTPUT_DIR/entry.png`, or to
+   `/output/entry.png` when `MAKEFUN_OUTPUT_DIR` is not set,
+   creating the output directory if needed.
+4. Re-validates the copied file (magic bytes and size) and prints the
+   source, destination, and byte count.
+
+If the image is missing, empty, oversized, or does not carry JPEG magic
+bytes, the script exits with an error message and copies nothing.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
+
+SPDX-License-Identifier: MIT
